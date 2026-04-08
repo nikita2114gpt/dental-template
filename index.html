@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ваша Клиника — Стоматология в Пензе | Консультация бесплатно</title>
+  <meta name="description" content="Стоматология Ваша Клиника в центре Пензы. Лечение зубов от 2000₽, имплантация от 25000₽, собственная зуботехническая лаборатория. Консультация бесплатно. Ул. Московская 27. +7 (___) ___-__-__">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Nunito+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ─── Reset ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--f-body); color: var(--text); background: var(--bg); line-height: 1.6; overflow-x: hidden; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    button { font-family: inherit; }
+
+    /* ─── Tokens ─── */
+    :root {
+      --primary:       #0B3D5E;
+      --primary-mid:   #1A5F8A;
+      --accent:        #C4986A;
+      --accent-dk:     #A87848;
+      --accent-lt:     #F0DEC4;
+      --bg:            #F4F7FB;
+      --surface:       #FFFFFF;
+      --text:          #1A2332;
+      --muted:         #64748B;
+      --border:        #E1E8F0;
+      --r-sm:          0.75rem;
+      --r:             1.25rem;
+      --r-lg:          2rem;
+      --sh-sm:         0 2px 10px rgba(11,61,94,0.07);
+      --sh:            0 6px 28px rgba(11,61,94,0.11);
+      --sh-lg:         0 16px 56px rgba(11,61,94,0.16);
+      --ease:          all 0.32s cubic-bezier(0.4,0,0.2,1);
+      --f-head:        'Yeseva One', Georgia, serif;
+      --f-body:        'Nunito Sans', system-ui, sans-serif;
+      --wrap:          1200px;
+    }
+
+    /* ─── Typography ─── */
+    h1 { font-family: var(--f-head); font-size: clamp(2.1rem, 5vw, 3.8rem); line-height: 1.12; }
+    h2 { font-family: var(--f-head); font-size: clamp(1.7rem, 3.5vw, 2.6rem); line-height: 1.2; }
+    h3 { font-family: var(--f-head); font-size: 1.2rem; line-height: 1.3; }
+    h4 { font-size: 0.82rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+
+    /* ─── Layout ─── */
+    .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 1.5rem; }
+    .sec { padding: 5rem 0; }
+    .label {
+      display: block; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.65rem;
+    }
+    .sec-sub { color: var(--muted); font-size: 1.05rem; max-width: 580px; margin: 0.75rem 0 3rem; line-height: 1.75; }
+    .tc { text-align: center; }
+    .tc .sec-sub { margin-left: auto; margin-right: auto; }
+
+    /* ─── Buttons ─── */
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      padding: 0.88rem 2rem; border-radius: 3rem;
+      font-weight: 700; font-size: 0.92rem; cursor: pointer;
+      transition: var(--ease); border: 2px solid transparent; white-space: nowrap;
+    }
+    .btn-gold {
+      background: var(--accent); color: #fff; border-color: var(--accent);
+      box-shadow: 0 4px 22px rgba(196,152,106,0.38);
+    }
+    .btn-gold:hover { background: var(--accent-dk); border-color: var(--accent-dk); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(196,152,106,0.48); }
+    .btn-ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,0.55); }
+    .btn-ghost:hover { background: rgba(255,255,255,0.12); border-color: #fff; transform: translateY(-2px); }
+    .btn-outline { background: transparent; color: var(--primary); border-color: var(--primary); }
+    .btn-outline:hover { background: var(--primary); color: #fff; transform: translateY(-2px); }
+    .btn-white { background: #fff; color: var(--primary); border-color: #fff; box-shadow: var(--sh); }
+    .btn-white:hover { background: var(--accent); color: #fff; border-color: var(--accent); transform: translateY(-2px); }
+
+    /* ─── Card ─── */
+    .card {
+      background: var(--surface); border-radius: var(--r);
+      box-shadow: var(--sh-sm); border: 1px solid var(--border);
+      transition: var(--ease);
+    }
+    .card:hover { box-shadow: var(--sh); transform: translateY(-4px); }
+
+    /* ─── Reveal animation ─── */
+    .rv, .rv-l, .rv-r {
+      opacity: 0; transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .rv        { transform: translateY(28px); }
+    .rv-l      { transform: translateX(-28px); }
+    .rv-r      { transform: translateX(28px); }
+    .rv.on, .rv-l.on, .rv-r.on { opacity: 1; transform: none; }
+
+    /* ════════════════════════════
+       NAV
+    ════════════════════════════ */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+      padding: 1.1rem 0; transition: var(--ease);
+    }
+    .nav.stuck {
+      background: rgba(255,255,255,0.97); backdrop-filter: blur(14px);
+      box-shadow: 0 2px 24px rgba(11,61,94,0.09); padding: 0.7rem 0;
+    }
+    .nav-row { display: flex; align-items: center; gap: 2rem; }
+
+    .logo { display: flex; flex-direction: column; line-height: 1.15; }
+    .logo-name {
+      font-family: var(--f-head); font-size: 1.3rem;
+      color: #fff; transition: var(--ease);
+    }
+    .nav.stuck .logo-name { color: var(--primary); }
+    .logo-sub { font-size: 0.66rem; letter-spacing: 0.1em; color: rgba(255,255,255,0.55); text-transform: uppercase; }
+    .nav.stuck .logo-sub { color: var(--muted); }
+
+    .nav-links { display: flex; gap: 1.75rem; margin-left: auto; }
+    .nav-links a {
+      font-size: 0.88rem; font-weight: 700; color: rgba(255,255,255,0.88); transition: var(--ease);
+    }
+    .nav.stuck .nav-links a { color: var(--text); }
+    .nav-links a:hover { color: var(--accent); }
+
+    .nav-cta-wrap { margin-left: 1rem; }
+
+    .burger {
+      display: none; flex-direction: column; gap: 5px; cursor: pointer;
+      background: none; border: none; color: #fff; padding: 4px; margin-left: auto;
+    }
+    .nav.stuck .burger { color: var(--text); }
+    .burger span { display: block; width: 22px; height: 2px; background: currentColor; border-radius: 2px; transition: var(--ease); }
+
+    /* ─── Mobile menu ─── */
+    .mob-menu {
+      display: none; position: fixed; inset: 0; z-index: 800;
+      background: var(--primary); flex-direction: column;
+      align-items: center; justify-content: center; gap: 1.75rem;
+    }
+    .mob-menu.open { display: flex; }
+    .mob-menu a {
+      font-family: var(--f-head); font-size: 1.7rem; color: #fff; transition: var(--ease);
+    }
+    .mob-menu a:hover { color: var(--accent); }
+    .mob-close {
+      position: absolute; top: 1.5rem; right: 1.5rem;
+      background: none; border: none; color: #fff; font-size: 2rem; cursor: pointer; line-height: 1;
+    }
+    .mob-phone { color: rgba(255,255,255,0.6) !important; font-family: var(--f-body) !important; font-size: 1.1rem !important; }
+
+    /* ════════════════════════════
+       HERO
+    ════════════════════════════ */
+    .hero {
+      position: relative; min-height: 100vh; display: flex; align-items: center;
+      background: var(--primary); overflow: hidden;
+    }
+    .hero-img {
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=1920&q=80') center 25% / cover no-repeat;
+    }
+    .hero-grad {
+      position: absolute; inset: 0;
+      background: linear-gradient(120deg, rgba(11,61,94,0.97) 0%, rgba(11,61,94,0.88) 55%, rgba(11,61,94,0.62) 100%);
+    }
+    .hero-body { position: relative; z-index: 1; padding: 9rem 0 5.5rem; max-width: 730px; }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      border: 1px solid rgba(196,152,106,0.45); background: rgba(196,152,106,0.12);
+      color: #E8C99A; padding: 0.38rem 1rem; border-radius: 2rem;
+      font-size: 0.73rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+      margin-bottom: 1.6rem;
+    }
+    .hero-badge::before { content:''; width:6px; height:6px; border-radius:50%; background: var(--accent); }
+
+    .hero h1 { color: #fff; margin-bottom: 1.4rem; }
+    .hero h1 em { color: var(--accent); font-style: normal; }
+
+    .hero-lead {
+      color: rgba(255,255,255,0.75); font-size: 1.1rem; max-width: 540px;
+      margin-bottom: 2.4rem; line-height: 1.75;
+    }
+
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2.8rem; }
+
+    .hero-tel {
+      display: flex; align-items: center; gap: 0.7rem;
+      color: rgba(255,255,255,0.55); font-size: 0.875rem;
+    }
+    .hero-tel a { color: #fff; font-size: 1.15rem; font-weight: 800; }
+
+    .hero-stats {
+      display: flex; gap: 2.5rem; flex-wrap: wrap;
+      margin-top: 2.8rem; padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.12);
+    }
+    .hs-num { font-family: var(--f-head); font-size: 2rem; color: #fff; line-height: 1; }
+    .hs-num span { color: var(--accent); }
+    .hs-lbl { font-size: 0.78rem; color: rgba(255,255,255,0.5); margin-top: 0.2rem; }
+
+    .hero-scroll {
+      position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+      color: rgba(255,255,255,0.3); font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase;
+      animation: bob 2.2s ease-in-out infinite;
+    }
+    .hero-scroll-arr {
+      width: 20px; height: 20px;
+      border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+      transform: rotate(45deg);
+    }
+    @keyframes bob { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(7px)} }
+
+    /* ════════════════════════════
+       PAINS
+    ════════════════════════════ */
+    .pains { background: var(--bg); }
+    .pains-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4rem; }
+    .pain-card { padding: 1.75rem; }
+    .pain-ico {
+      width: 54px; height: 54px; border-radius: var(--r-sm);
+      background: rgba(11,61,94,0.07); display: flex; align-items: center;
+      justify-content: center; font-size: 1.5rem; margin-bottom: 1.1rem;
+    }
+    .pain-card h3 { font-size: 1rem; margin-bottom: 0.45rem; }
+    .pain-card p { font-size: 0.875rem; color: var(--muted); }
+
+    /* ════════════════════════════
+       ABOUT
+    ════════════════════════════ */
+    .about { background: var(--surface); }
+    .about-grid { display: grid; grid-template-columns: 5fr 6fr; gap: 5rem; align-items: center; }
+
+    .about-pic {
+      position: relative; border-radius: var(--r-lg); overflow: visible;
+    }
+    .about-pic img {
+      width: 100%; aspect-ratio: 4/5; object-fit: cover;
+      border-radius: var(--r-lg); display: block;
+    }
+    .about-badge {
+      position: absolute; bottom: 2.5rem; right: -2rem;
+      background: var(--accent); color: #fff;
+      padding: 1.2rem 1.6rem; border-radius: var(--r);
+      box-shadow: var(--sh-lg); text-align: center; min-width: 130px;
+    }
+    .ab-num { font-family: var(--f-head); font-size: 2.2rem; line-height: 1; }
+    .ab-lbl { font-size: 0.7rem; opacity: 0.88; margin-top: 0.2rem; }
+
+    .about-list { margin: 1.5rem 0 2.2rem; }
+    .about-list li {
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      padding: 0.8rem 0; border-bottom: 1px solid var(--border); font-size: 0.95rem;
+    }
+    .about-list li:last-child { border-bottom: none; }
+    .chk {
+      min-width: 22px; width: 22px; height: 22px; border-radius: 50%;
+      background: rgba(196,152,106,0.15); color: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.65rem; font-weight: 900; margin-top: 1px;
+    }
+
+    /* ════════════════════════════
+       SERVICES
+    ════════════════════════════ */
+    .services { background: var(--bg); }
+    .srv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+
+    .srv-card { padding: 2rem; position: relative; overflow: hidden; }
+    .srv-card::after {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transform: scaleX(0); transform-origin: left; transition: var(--ease);
+    }
+    .srv-card:hover::after { transform: scaleX(1); }
+
+    .srv-ico {
+      width: 62px; height: 62px; border-radius: var(--r-sm);
+      background: linear-gradient(145deg, var(--primary), var(--primary-mid));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.7rem; margin-bottom: 1.4rem; transition: var(--ease);
+    }
+    .srv-card:hover .srv-ico { background: linear-gradient(145deg, var(--accent-dk), var(--accent)); }
+    .srv-card h3 { margin-bottom: 0.65rem; }
+    .srv-card p { color: var(--muted); font-size: 0.875rem; margin-bottom: 1.25rem; line-height: 1.65; }
+    .srv-price { font-weight: 800; font-size: 0.875rem; color: var(--accent); }
+
+    /* ════════════════════════════
+       ADVANTAGES (dark strip)
+    ════════════════════════════ */
+    .adv { background: var(--primary); padding: 5rem 0; }
+    .adv .label { color: #E8C99A; }
+    .adv h2 { color: #fff; }
+    .adv .sec-sub { color: rgba(255,255,255,0.55); }
+
+    .adv-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+    .adv-card {
+      padding: 2rem 1.5rem; text-align: center;
+      background: rgba(255,255,255,0.055); border: 1px solid rgba(255,255,255,0.09);
+      border-radius: var(--r); transition: var(--ease);
+    }
+    .adv-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-4px); }
+    .adv-num { font-family: var(--f-head); font-size: 2.8rem; color: var(--accent); line-height: 1; margin-bottom: 0.6rem; }
+    .adv-title { color: #fff; font-weight: 700; font-size: 0.95rem; margin-bottom: 0.45rem; }
+    .adv-desc { color: rgba(255,255,255,0.5); font-size: 0.83rem; line-height: 1.6; }
+
+    /* ════════════════════════════
+       LAB
+    ════════════════════════════ */
+    .lab { background: var(--bg); }
+    .lab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5rem; align-items: center; }
+    .lab-img { border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 16/10; }
+    .lab-img img { width: 100%; height: 100%; object-fit: cover; }
+
+    .lab-feats { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem; }
+    .lab-feat {
+      display: flex; gap: 1rem; align-items: flex-start;
+      padding: 1.1rem 1.25rem; background: var(--surface);
+      border-radius: var(--r-sm); border: 1px solid var(--border); transition: var(--ease);
+    }
+    .lab-feat:hover { box-shadow: var(--sh-sm); transform: translateX(5px); }
+    .lf-ico { font-size: 1.4rem; min-width: 32px; padding-top: 2px; }
+    .lab-feat h4 { font-size: 0.9rem; margin-bottom: 0.2rem; font-family: var(--f-head); }
+    .lab-feat p { font-size: 0.82rem; color: var(--muted); }
+
+    /* ════════════════════════════
+       PRICES
+    ════════════════════════════ */
+    .prices { background: var(--surface); }
+
+    .ptabs { display: flex; gap: 0; flex-wrap: wrap; border-bottom: 2px solid var(--border); margin-bottom: 2.5rem; }
+    .ptab {
+      padding: 0.8rem 1.4rem; border: none; background: none;
+      font-size: 0.875rem; font-weight: 700; color: var(--muted);
+      cursor: pointer; transition: var(--ease); border-bottom: 2px solid transparent; margin-bottom: -2px;
+    }
+    .ptab:hover { color: var(--primary); }
+    .ptab.on { color: var(--primary); border-bottom-color: var(--accent); }
+
+    .ppanel { display: none; }
+    .ppanel.on { display: block; }
+
+    .ptable { width: 100%; border-collapse: collapse; }
+    .ptable tr { border-bottom: 1px solid var(--border); transition: background 0.2s; }
+    .ptable tr:hover { background: rgba(196,152,106,0.04); }
+    .ptable td { padding: 0.9rem 0.75rem; font-size: 0.93rem; }
+    .ptable td:last-child { text-align: right; font-weight: 800; color: var(--primary); white-space: nowrap; padding-left: 2rem; }
+    .pfree { color: #22c55e !important; }
+
+    .pnote {
+      margin-top: 1.5rem; padding: 0.9rem 1.4rem;
+      background: rgba(196,152,106,0.09); border-left: 3px solid var(--accent);
+      border-radius: 0 var(--r-sm) var(--r-sm) 0; font-size: 0.85rem; color: var(--muted);
+    }
+
+    /* ════════════════════════════
+       REVIEWS
+    ════════════════════════════ */
+    .reviews { background: var(--bg); }
+    .rev-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+    .rev-card { padding: 2rem; }
+    .stars { color: #F59E0B; letter-spacing: 2px; font-size: 0.95rem; margin-bottom: 1rem; }
+    .rev-text { font-size: 0.92rem; color: var(--text); line-height: 1.78; margin-bottom: 1.4rem; font-style: italic; }
+    .rev-auth { display: flex; align-items: center; gap: 0.7rem; }
+    .rev-ava {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 0.85rem; flex-shrink: 0;
+    }
+    .rev-name { font-weight: 800; font-size: 0.88rem; }
+    .rev-meta { font-size: 0.78rem; color: var(--muted); }
+
+    /* ════════════════════════════
+       FAQ
+    ════════════════════════════ */
+    .faq { background: var(--surface); }
+    .faq-wrap { max-width: 760px; margin: 0 auto; }
+    .faq-item { border: 1px solid var(--border); border-radius: var(--r); margin-bottom: 0.9rem; overflow: hidden; }
+    .faq-q {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 1.5rem; background: var(--surface); border: none;
+      cursor: pointer; font-size: 0.97rem; font-weight: 700; color: var(--text);
+      text-align: left; gap: 1rem; transition: var(--ease);
+    }
+    .faq-q:hover { background: rgba(196,152,106,0.04); }
+    .faq-item.open .faq-q { color: var(--primary); }
+    .faq-chev {
+      min-width: 26px; width: 26px; height: 26px; border-radius: 50%;
+      background: rgba(11,61,94,0.07); display: flex; align-items: center; justify-content: center;
+      transition: var(--ease);
+    }
+    .faq-chev svg { transition: transform 0.3s ease; }
+    .faq-item.open .faq-chev { background: var(--accent); color: #fff; }
+    .faq-item.open .faq-chev svg { transform: rotate(180deg); }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.42s ease; }
+    .faq-item.open .faq-a { max-height: 500px; }
+    .faq-ai { padding: 0 1.5rem 1.25rem; color: var(--muted); font-size: 0.93rem; line-height: 1.78; }
+
+    /* ════════════════════════════
+       CTA / CONTACT
+    ════════════════════════════ */
+    .cta-sec {
+      background: linear-gradient(130deg, var(--primary) 0%, #0F5C8E 100%);
+      padding: 5rem 0; position: relative; overflow: hidden;
+    }
+    .cta-sec::before {
+      content: ''; position: absolute; top: -40%; right: -5%;
+      width: 550px; height: 550px; border-radius: 50%; background: rgba(196,152,106,0.09);
+      pointer-events: none;
+    }
+    .cta-sec::after {
+      content: ''; position: absolute; bottom: -30%; left: 3%;
+      width: 300px; height: 300px; border-radius: 50%; background: rgba(255,255,255,0.04);
+      pointer-events: none;
+    }
+    .cta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5rem; align-items: center; position: relative; z-index: 1; }
+
+    .cta-left .label { color: #E8C99A; }
+    .cta-left h2 { color: #fff; }
+    .cta-left p { color: rgba(255,255,255,0.68); font-size: 1.05rem; margin: 1rem 0 2rem; line-height: 1.72; }
+
+    .contacts { display: flex; flex-direction: column; gap: 1.25rem; }
+    .ci { display: flex; align-items: center; gap: 1rem; color: rgba(255,255,255,0.88); }
+    .ci-ico {
+      width: 44px; height: 44px; min-width: 44px; border-radius: var(--r-sm);
+      background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+    }
+    .ci-lbl { font-size: 0.72rem; color: rgba(255,255,255,0.45); margin-bottom: 0.15rem; }
+    .ci-val { font-weight: 800; font-size: 1rem; }
+    .ci-val a { color: inherit; }
+
+    .cta-form { background: #fff; border-radius: var(--r-lg); padding: 2.5rem; box-shadow: var(--sh-lg); }
+    .cta-form h3 { font-size: 1.25rem; margin-bottom: 0.35rem; }
+    .cta-form > p { font-size: 0.83rem; color: var(--muted); margin-bottom: 1.8rem; }
+    .fg { margin-bottom: 0.9rem; }
+    .fg input, .fg select, .fg textarea {
+      width: 100%; padding: 0.88rem 1.2rem; border: 1.5px solid var(--border);
+      border-radius: var(--r-sm); font-family: var(--f-body); font-size: 0.93rem;
+      color: var(--text); background: var(--bg); outline: none; transition: var(--ease);
+    }
+    .fg input:focus, .fg select:focus, .fg textarea:focus {
+      border-color: var(--primary); background: #fff; box-shadow: 0 0 0 3px rgba(11,61,94,0.07);
+    }
+    .fg textarea { resize: vertical; min-height: 75px; }
+    .fg select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2364748B' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; padding-right: 2.5rem; }
+    .f-submit { width: 100%; padding: 1rem; border-radius: var(--r-sm); font-size: 0.97rem; justify-content: center; }
+    .f-note { font-size: 0.72rem; color: var(--muted); text-align: center; margin-top: 0.7rem; }
+
+    /* ════════════════════════════
+       FOOTER
+    ════════════════════════════ */
+    footer { background: #091E30; color: rgba(255,255,255,0.6); padding: 4rem 0 2rem; }
+    .ft-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 3rem; padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .ft-name { font-family: var(--f-head); font-size: 1.35rem; color: #fff; margin-bottom: 0.8rem; }
+    .ft-desc { font-size: 0.84rem; line-height: 1.72; margin-bottom: 1rem; }
+    .ft-lic { font-size: 0.72rem; color: rgba(255,255,255,0.25); }
+    footer h4 { color: #fff; margin-bottom: 1.2rem; letter-spacing: 0.1em; }
+    footer ul li { margin-bottom: 0.55rem; }
+    footer ul li a { font-size: 0.84rem; transition: var(--ease); }
+    footer ul li a:hover { color: var(--accent); }
+    .ft-contacts p { display: flex; gap: 0.5rem; font-size: 0.84rem; margin-bottom: 0.55rem; align-items: flex-start; }
+    .ft-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 1.5rem; font-size: 0.78rem; flex-wrap: wrap; gap: 1rem; }
+    .ft-bottom a:hover { color: var(--accent); }
+
+    /* ════════════════════════════
+       MOBILE STICKY
+    ════════════════════════════ */
+    .mob-cta {
+      display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 500;
+      background: #fff; padding: 0.9rem 1.25rem; box-shadow: 0 -4px 24px rgba(11,61,94,0.1);
+      gap: 0.65rem;
+    }
+    .mob-cta a { flex: 1; justify-content: center; }
+
+    /* ════════════════════════════
+       RESPONSIVE
+    ════════════════════════════ */
+    @media (max-width: 1024px) {
+      .srv-grid { grid-template-columns: repeat(2, 1fr); }
+      .adv-grid { grid-template-columns: repeat(2, 1fr); }
+      .ft-grid  { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .sec { padding: 3.5rem 0; }
+      .nav-links, .nav-cta-wrap { display: none; }
+      .burger { display: flex; }
+      .hero-body { padding: 7.5rem 0 4rem; }
+      .pains-grid { grid-template-columns: 1fr 1fr; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-pic img { aspect-ratio: 16/9; }
+      .about-badge { right: 1rem; }
+      .srv-grid { grid-template-columns: 1fr; }
+      .lab-grid { grid-template-columns: 1fr; }
+      .rev-grid { grid-template-columns: 1fr; }
+      .cta-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .ft-grid { grid-template-columns: 1fr 1fr; }
+      .mob-cta { display: flex; }
+      body { padding-bottom: 76px; }
+    }
+    @media (max-width: 520px) {
+      .pains-grid { grid-template-columns: 1fr; }
+      .adv-grid { grid-template-columns: 1fr 1fr; }
+      .ft-grid { grid-template-columns: 1fr; }
+      .hero-btns { flex-direction: column; }
+      .hero-btns .btn { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAV ══════════════════════════════ -->
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <div class="nav-row">
+      <a href="#" class="logo">
+        <span class="logo-name">Ваша Клиника</span>
+        <span class="logo-sub">Стоматология · Ваш город</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#services">Услуги</a></li>
+        <li><a href="#prices">Цены</a></li>
+        <li><a href="#about">О клинике</a></li>
+        <li><a href="#reviews">Отзывы</a></li>
+        <li><a href="#faq">Вопросы</a></li>
+      </ul>
+      <div class="nav-cta-wrap">
+        <a href="#contact" class="btn btn-gold">Записаться</a>
+      </div>
+      <button class="burger" onclick="openMob()" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mob-menu" id="mobMenu">
+  <button class="mob-close" onclick="closeMob()" aria-label="Закрыть">✕</button>
+  <a href="#services" onclick="closeMob()">Услуги</a>
+  <a href="#prices" onclick="closeMob()">Цены</a>
+  <a href="#about" onclick="closeMob()">О клинике</a>
+  <a href="#reviews" onclick="closeMob()">Отзывы</a>
+  <a href="#faq" onclick="closeMob()">Вопросы</a>
+  <a href="#contact" class="btn btn-gold" onclick="closeMob()">Записаться</a>
+  <a href="tel:+70000000000" class="mob-phone">+7 (___) ___-__-__</a>
+</div>
+
+<!-- ══ HERO ══════════════════════════════ -->
+<section class="hero">
+  <div class="hero-img"></div>
+  <div class="hero-grad"></div>
+  <div class="wrap">
+    <div class="hero-body">
+      <div class="hero-badge">Ваш слоган · г. основания</div>
+      <h1>Красивые зубы —<br>без страха<br>и <em>скрытых платежей</em></h1>
+      <p class="hero-lead">Лечим зубы аккуратно, с заботой и по-человечески. Составляем смету до начала лечения — стоимость не изменится. Консультация бесплатно.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn btn-gold">Записаться на приём →</a>
+        <a href="tel:+70000000000" class="btn btn-ghost">Позвонить</a>
+      </div>
+      <div class="hero-tel">
+        <span>или звоните напрямую:</span>
+        <a href="tel:+70000000000">+7 (___) ___-__-__</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hs-num">10<span>+</span></div>
+          <div class="hs-lbl">лет в Пензе</div>
+        </div>
+        <div>
+          <div class="hs-num">0<span>₽</span></div>
+          <div class="hs-lbl">консультация</div>
+        </div>
+        <div>
+          <div class="hs-num">1<span> лаб.</span></div>
+          <div class="hs-lbl">своя зуботехническая</div>
+        </div>
+        <div>
+          <div class="hs-num">Пн<span>–Пт</span></div>
+          <div class="hs-lbl">9:00 — 20:00</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-arr"></div>
+  </div>
+</section>
+
+<!-- ══ PAINS ══════════════════════════════ -->
+<section class="sec pains">
+  <div class="wrap">
+    <div class="tc rv">
+      <span class="label">Мы вас понимаем</span>
+      <h2>Знакомо?</h2>
+      <p class="sec-sub">Большинство людей откладывают визит к стоматологу из-за этих страхов. Мы работаем именно с ними.</p>
+    </div>
+    <div class="pains-grid">
+      <div class="card pain-card rv" style="transition-delay:.08s">
+        <div class="pain-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+        <h3>«Боюсь боли»</h3>
+        <p>Современная карпульная анестезия делает лечение безболезненным. Вы почти ничего не почувствуете.</p>
+      </div>
+      <div class="card pain-card rv" style="transition-delay:.18s">
+        <div class="pain-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div>
+        <h3>«Назовут одну цену — возьмут другую»</h3>
+        <p>У нас фиксированный прайс. Составляем смету до лечения — итоговая сумма не меняется.</p>
+      </div>
+      <div class="card pain-card rv" style="transition-delay:.28s">
+        <div class="pain-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <h3>«Просижу в очереди 3 часа»</h3>
+        <p>Принимаем строго по записи. Если опоздали — предупредим. Ваше время мы ценим.</p>
+      </div>
+      <div class="card pain-card rv" style="transition-delay:.38s">
+        <div class="pain-ico"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+        <h3>«Неловко показывать запущенные зубы»</h3>
+        <p>Мы не осуждаем — мы лечим. Поможем вернуть здоровье зубов на любой стадии.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ABOUT ══════════════════════════════ -->
+<section class="sec about" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-pic rv-l">
+        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=900&q=80" alt="Клиника Ваша Клиника Пенза" loading="lazy">
+        <div class="about-badge">
+          <div class="ab-num">2015</div>
+          <div class="ab-lbl">год основания</div>
+        </div>
+      </div>
+      <div class="rv-r">
+        <span class="label">О клинике</span>
+        <h2>Современная стоматология в центре Пензы</h2>
+        <p style="color:var(--muted);margin-top:.75rem">Ваша Клиника — это команда опытных врачей и собственная зуботехническая лаборатория с цифровым оборудованием. Мы не просто лечим зубы — мы строим долгосрочные отношения с каждым пациентом.</p>
+        <ul class="about-list">
+          <li><div class="chk">✓</div><span>Терапевтическая, ортопедическая и хирургическая стоматология в одном месте</span></li>
+          <li><div class="chk">✓</div><span>Собственная зуботехническая лаборатория — коронки и протезы делаем сами, быстрее и точнее</span></li>
+          <li><div class="chk">✓</div><span>Лицензированная клиника с сертифицированными специалистами</span></li>
+          <li><div class="chk">✓</div><span>Индивидуальный план лечения с подробной сметой для каждого пациента</span></li>
+          <li><div class="chk">✓</div><span>Фиксированные цены: стоимость лечения не меняется в процессе</span></li>
+        </ul>
+        <a href="#contact" class="btn btn-gold">Записаться бесплатно →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SERVICES ══════════════════════════════ -->
+<section class="sec services" id="services">
+  <div class="wrap">
+    <div class="tc rv">
+      <span class="label">Что мы делаем</span>
+      <h2>Услуги клиники</h2>
+      <p class="sec-sub">Полный спектр стоматологии под одной крышей — от профилактики до сложной имплантации.</p>
+    </div>
+    <div class="srv-grid">
+      <div class="card srv-card rv" style="transition-delay:.08s">
+        <div class="srv-ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C9 2 6 4 6 7c0 1.5.5 3 1 4.5C8 14 8 18 9 21c.3.9 1 1 1.5.5.5-.5 1-2 1.5-2s1 1.5 1.5 2c.5.5 1.2.4 1.5-.5 1-3 1-7 2-9.5.5-1.5 1-3 1-4.5 0-3-3-5-6-5z"/></svg></div>
+        <h3>Лечение зубов</h3>
+        <p>Кариес, пульпит, периодонтит — лечим быстро и безболезненно. Пломбы из светоотверждаемых материалов прослужат годами.</p>
+        <div class="srv-price">от 2 000 ₽</div>
+      </div>
+      <div class="card srv-card rv" style="transition-delay:.16s">
+        <div class="srv-ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+        <h3>Имплантация</h3>
+        <p>Восстанавливаем утраченные зубы дентальными имплантатами. Результат естественный и на всю жизнь.</p>
+        <div class="srv-price">от 25 000 ₽</div>
+      </div>
+      <div class="card srv-card rv" style="transition-delay:.24s">
+        <div class="srv-ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20M4 20l2-8 5 4 3-8 3 8 5-4 2 8"/></svg></div>
+        <h3>Протезирование</h3>
+        <p>Металлокерамика, диоксид циркония, бюгельные протезы. Изготавливаем в собственной лаборатории — быстро и точно.</p>
+        <div class="srv-price">от 9 000 ₽</div>
+      </div>
+      <div class="card srv-card rv" style="transition-delay:.08s">
+        <div class="srv-ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+        <h3>Виниры</h3>
+        <p>Тонкие накладки для идеальной формы и цвета зубов. Преображение улыбки за 1–2 визита.</p>
+        <div class="srv-price">от 3 500 ₽</div>
+      </div>
+      <div class="card srv-card rv" style="transition-delay:.16s">
+        <div class="srv-ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg></div>
+        <h3>Отбеливание</h3>
+        <p>Лазерное, ультразвуковое и гелевое отбеливание. Безопасно для эмали, видимый результат после первого сеанса.</p>
+        <div class="srv-price">от 2 000 ₽</div>
+      </div>
+      <div class="card srv-card rv" style="transition-delay:.24s">
+        <div class="srv-ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+        <h3>Хирургия</h3>
+        <p>Удаление зубов любой сложности, синус-лифтинг, вестибулопластика — под современной анестезией.</p>
+        <div class="srv-price">от 2 000 ₽</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ADVANTAGES ══════════════════════════════ -->
+<section class="adv">
+  <div class="wrap">
+    <div class="tc rv">
+      <span class="label">Почему Ваша Клиника</span>
+      <h2>Честная стоматология — это реально</h2>
+      <p class="sec-sub">Мы не обещаем чудес. Мы обещаем профессионализм, прозрачность и результат.</p>
+    </div>
+    <div class="adv-grid">
+      <div class="adv-card rv" style="transition-delay:.08s">
+        <div class="adv-num">0 ₽</div>
+        <div class="adv-title">Консультация бесплатно</div>
+        <div class="adv-desc">Приходите, смотрите, задавайте вопросы. Деньги — только за лечение.</div>
+      </div>
+      <div class="adv-card rv" style="transition-delay:.18s">
+        <div class="adv-num">10+</div>
+        <div class="adv-title">Лет на рынке</div>
+        <div class="adv-desc">С 2015 года. Тысячи пациентов в Пензе и Пензенской области.</div>
+      </div>
+      <div class="adv-card rv" style="transition-delay:.28s">
+        <div class="adv-num" style="font-size:1.8rem;letter-spacing:-1px">CAD/<br>CAM</div>
+        <div class="adv-title">Своя лаборатория</div>
+        <div class="adv-desc">Коронки и протезы делаем сами — в 2 раза быстрее и с полным контролем качества.</div>
+      </div>
+      <div class="adv-card rv" style="transition-delay:.38s">
+        <div class="adv-num" style="font-size:2rem">Факт.<br>цена</div>
+        <div class="adv-title">Цена не изменится</div>
+        <div class="adv-desc">Смета фиксируется письменно до начала лечения. Никаких сюрпризов в конце.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ LAB ══════════════════════════════ -->
+<section class="sec lab">
+  <div class="wrap">
+    <div class="lab-grid">
+      <div class="rv-l">
+        <span class="label">Наша гордость</span>
+        <h2>Собственная зуботехническая лаборатория</h2>
+        <p style="color:var(--muted);margin-top:.75rem">Большинство клиник заказывают коронки на стороне. Мы делаем всё в Пензе, в собственной лаборатории с цифровым оборудованием.</p>
+        <div class="lab-feats">
+          <div class="lab-feat">
+            <div class="lf-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+            <div>
+              <h4>Цифровое производство CAD/CAM</h4>
+              <p>Точность изготовления коронок на уровне долей миллиметра — идеальная посадка с первого раза</p>
+            </div>
+          </div>
+          <div class="lab-feat">
+            <div class="lf-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div>
+              <h4>Сроки в 2 раза быстрее</h4>
+              <p>Не ждём доставки из другого города — делаем здесь, в Пензе</p>
+            </div>
+          </div>
+          <div class="lab-feat">
+            <div class="lf-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 3 2 9 12 22 22 9 18 3"/><line x1="2" y1="9" x2="22" y2="9"/><line x1="6" y1="3" x2="12" y2="22"/><line x1="18" y1="3" x2="12" y2="22"/></svg></div>
+            <div>
+              <h4>Диоксид циркония и E.max</h4>
+              <p>Работаем с материалами ведущих мировых производителей — долговечно и эстетично</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="lab-img rv-r">
+        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=80" alt="Зуботехническая лаборатория Ваша Клиника" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PRICES ══════════════════════════════ -->
+<section class="sec prices" id="prices">
+  <div class="wrap">
+    <div class="tc rv">
+      <span class="label">Без сюрпризов</span>
+      <h2>Прайс-лист</h2>
+      <p class="sec-sub">Публикуем реальные цены. Никаких «от…» без конкретики — только то, что вы заплатите.</p>
+    </div>
+    <div class="rv">
+      <div class="ptabs">
+        <button class="ptab on" onclick="swTab(this,'p-therapy')">Терапия</button>
+        <button class="ptab" onclick="swTab(this,'p-ortho')">Протезирование</button>
+        <button class="ptab" onclick="swTab(this,'p-impl')">Имплантация</button>
+        <button class="ptab" onclick="swTab(this,'p-surg')">Хирургия</button>
+        <button class="ptab" onclick="swTab(this,'p-ceram')">Безметалловая керамика</button>
+      </div>
+
+      <div class="ppanel on" id="p-therapy">
+        <table class="ptable">
+          <tr><td>Консультация</td><td class="pfree">Бесплатно</td></tr>
+          <tr><td>Пломба I, V, VI класс</td><td>2 000 ₽</td></tr>
+          <tr><td>Пломба II, III класс (с нарушением контактного пункта)</td><td>2 200 ₽</td></tr>
+          <tr><td>Пломба IV класс</td><td>2 500 ₽</td></tr>
+          <tr><td>Гигиена полости рта Air Flow (1 челюсть)</td><td>2 000 ₽</td></tr>
+          <tr><td>Снятие зубного камня ультразвуком (1 зуб)</td><td>200 ₽</td></tr>
+          <tr><td>Реминерализующая терапия (курс — 3 сеанса)</td><td>4 000 ₽</td></tr>
+          <tr><td>Изготовление винира (композит)</td><td>3 500 ₽</td></tr>
+          <tr><td>Обработка канала ротационными инструментами</td><td>1 000 ₽</td></tr>
+          <tr><td>Восстановление культи зуба под коронку</td><td>1 200 ₽</td></tr>
+          <tr><td>Карпульная анестезия</td><td>500 ₽</td></tr>
+          <tr><td>Аппликационная анестезия</td><td>100 ₽</td></tr>
+        </table>
+      </div>
+
+      <div class="ppanel" id="p-ortho">
+        <table class="ptable">
+          <tr><td>Металлокерамическая коронка</td><td>9 000 ₽</td></tr>
+          <tr><td>Цельнолитая коронка</td><td>4 000 ₽</td></tr>
+          <tr><td>Вкладка разборная (лабораторный метод)</td><td>3 000 ₽</td></tr>
+          <tr><td>Частичносъёмный протез (акрил)</td><td>13 000 ₽</td></tr>
+          <tr><td>Полносъёмный протез (акрил)</td><td>12 000 ₽</td></tr>
+          <tr><td>Полносъёмный протез (нейлон)</td><td>18 000 ₽</td></tr>
+          <tr><td>Частичносъёмный протез (нейлон)</td><td>18 000 ₽</td></tr>
+          <tr><td>Бюгельный протез с кламмерной фиксацией</td><td>20 000 ₽</td></tr>
+          <tr><td>Бюгельный протез с замковой фиксацией</td><td>40 000 ₽</td></tr>
+        </table>
+      </div>
+
+      <div class="ppanel" id="p-impl">
+        <table class="ptable">
+          <tr><td>Дентальная имплантация</td><td>25 000 ₽</td></tr>
+          <tr><td>Металлокерамическая коронка на имплантате</td><td>10 000 ₽</td></tr>
+          <tr><td>Временная коронка на имплантате</td><td>2 600 ₽</td></tr>
+          <tr><td>Индивидуальный абатмент (премиум)</td><td>5 000 ₽</td></tr>
+          <tr><td>Полносъёмный протез на имплантатах (кнопочная фиксация)</td><td>12 000 ₽</td></tr>
+          <tr><td>Временный дентальный имплантат</td><td>9 600 ₽</td></tr>
+          <tr><td>Синус-лифтинг (открытый)</td><td>20 000 ₽</td></tr>
+          <tr><td>Установка формирователя десны</td><td>2 000 ₽</td></tr>
+        </table>
+      </div>
+
+      <div class="ppanel" id="p-surg">
+        <table class="ptable">
+          <tr><td>Удаление зуба простое</td><td>2 000 ₽</td></tr>
+          <tr><td>Удаление зуба сложное</td><td>3 000 ₽</td></tr>
+          <tr><td>Удаление дентального имплантата</td><td>3 000 ₽</td></tr>
+          <tr><td>Вестибулопластика</td><td>9 000 ₽</td></tr>
+        </table>
+      </div>
+
+      <div class="ppanel" id="p-ceram">
+        <table class="ptable">
+          <tr><td>Восстановление E.max CAD/CAM (вкладка / винир / полукоронка)</td><td>15 000 ₽</td></tr>
+          <tr><td>Вкладка из диоксида циркония (лабораторный метод)</td><td>6 000 ₽</td></tr>
+          <tr><td>Многослойная цельноциркониевая коронка</td><td>12 000 ₽</td></tr>
+          <tr><td>Коронка на каркасе из диоксида циркония с редуцированием</td><td>12 000 ₽</td></tr>
+        </table>
+      </div>
+
+      <div class="pnote">
+        Точная стоимость лечения определяется на бесплатной консультации. Цена фиксируется письменно до начала лечения и не изменится.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ REVIEWS ══════════════════════════════ -->
+<section class="sec reviews" id="reviews">
+  <div class="wrap">
+    <div class="tc rv">
+      <span class="label">Говорят пациенты</span>
+      <h2>Нам доверяют</h2>
+      <p class="sec-sub">Это реальные слова реальных людей. Мы ими гордимся.</p>
+    </div>
+    <div class="rev-grid">
+      <div class="card rev-card rv" style="transition-delay:.08s">
+        <div class="stars">★★★★★</div>
+        <p class="rev-text">«Всю жизнь боялась стоматолога. Пришла сюда по совету подруги — и стала постоянным пациентом. Врач всё объяснял по шагам, укол почти не почувствовала. Лечила три зуба, заплатила ровно столько, сколько назвали на консультации. Это редкость.»</p>
+        <div class="rev-auth">
+          <div class="rev-ava">МА</div>
+          <div>
+            <div class="rev-name">Марина Алексеева</div>
+            <div class="rev-meta">пациент клиники</div>
+          </div>
+        </div>
+      </div>
+      <div class="card rev-card rv" style="transition-delay:.18s">
+        <div class="stars">★★★★★</div>
+        <p class="rev-text">«Ставили имплант — прошло спокойно. Объяснили все этапы и стоимость заранее. Коронку сделали в своей лаборатории, не пришлось ждать недели. Уже второй год — всё держится отлично. Рекомендую тем, кто думает, что это дорого или сложно.»</p>
+        <div class="rev-auth">
+          <div class="rev-ava">СВ</div>
+          <div>
+            <div class="rev-name">Сергей Власов</div>
+            <div class="rev-meta">пациент клиники</div>
+          </div>
+        </div>
+      </div>
+      <div class="card rev-card rv" style="transition-delay:.28s">
+        <div class="stars">★★★★★</div>
+        <p class="rev-text">«Делала виниры — результат превзошёл ожидания. Своя лаборатория — это реально чувствуется: посадка идеальная, цвет подобрали точно. Цены в несколько раз ниже московских. Сюда стоит ехать из других городов.»</p>
+        <div class="rev-auth">
+          <div class="rev-ava">ЕК</div>
+          <div>
+            <div class="rev-name">Елена Круглова</div>
+            <div class="rev-meta">пациент клиники</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FAQ ══════════════════════════════ -->
+<section class="sec faq" id="faq">
+  <div class="wrap">
+    <div class="tc rv">
+      <span class="label">Часто спрашивают</span>
+      <h2>Отвечаем честно</h2>
+    </div>
+    <div class="faq-wrap rv">
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="togFaq(this)">
+          <span>Больно ли лечить зубы в вашей клинике?</span>
+          <div class="faq-chev"><svg width="11" height="7" viewBox="0 0 11 7" fill="none"><path d="M1 1l4.5 4.5L10 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </button>
+        <div class="faq-a"><div class="faq-ai">Нет. Мы используем современную карпульную анестезию — она действует быстро и надёжно. Перед уколом наносим аппликационную анестезию, чтобы вы почти ничего не почувствовали. Если дискомфорт всё равно есть — скажите врачу, он скорректирует.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="togFaq(this)">
+          <span>Сколько стоит первый приём?</span>
+          <div class="faq-chev"><svg width="11" height="7" viewBox="0 0 11 7" fill="none"><path d="M1 1l4.5 4.5L10 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </button>
+        <div class="faq-a"><div class="faq-ai">Консультация — бесплатно. Врач осмотрит зубы, составит план лечения и назовёт точную стоимость. Вы сами решаете, начинать лечение или нет. Никакого давления — только честный разговор.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="togFaq(this)">
+          <span>Как быстро можно попасть на приём?</span>
+          <div class="faq-chev"><svg width="11" height="7" viewBox="0 0 11 7" fill="none"><path d="M1 1l4.5 4.5L10 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </button>
+        <div class="faq-a"><div class="faq-ai">Позвоните по номеру +7 (___) ___-__-__ или оставьте заявку ниже — свяжемся и подберём удобное время. При острой боли стараемся принять в день обращения.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="togFaq(this)">
+          <span>Сколько времени занимает имплантация?</span>
+          <div class="faq-chev"><svg width="11" height="7" viewBox="0 0 11 7" fill="none"><path d="M1 1l4.5 4.5L10 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </button>
+        <div class="faq-a"><div class="faq-ai">Сама операция — 30–60 минут. Затем имплантат приживается 2–6 месяцев. После этого устанавливается коронка — её делаем в нашей лаборатории, без долгого ожидания. Весь процесс от операции до готовой коронки: 3–8 месяцев.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="togFaq(this)">
+          <span>Можно ли сделать виниры, если зубы неровные?</span>
+          <div class="faq-chev"><svg width="11" height="7" viewBox="0 0 11 7" fill="none"><path d="M1 1l4.5 4.5L10 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </button>
+        <div class="faq-a"><div class="faq-ai">Зависит от степени неровности. Небольшие дефекты формы и положения виниры скрывают хорошо. При значительном нарушении прикуса сначала может понадобиться ортодонтическое лечение. Приходите на консультацию — врач оценит и предложит лучшее решение.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="togFaq(this)">
+          <span>Почему лучше своя лаборатория, чем сторонняя?</span>
+          <div class="faq-chev"><svg width="11" height="7" viewBox="0 0 11 7" fill="none"><path d="M1 1l4.5 4.5L10 1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </button>
+        <div class="faq-a"><div class="faq-ai">Когда лаборатория «здесь», врач и техник работают в связке и контролируют каждый этап. Не нужно ждать доставки, переделки происходят в тот же день. Итог: точнее посадка, лучше эстетика, короче сроки.</div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA / CONTACT ══════════════════════════════ -->
+<section class="cta-sec" id="contact">
+  <div class="wrap">
+    <div class="cta-grid">
+      <div class="cta-left rv-l">
+        <span class="label">Запись на приём</span>
+        <h2>Первый шаг к здоровым зубам — бесплатный</h2>
+        <p>Запишитесь на консультацию. Врач осмотрит зубы, ответит на все вопросы и составит план лечения — без навязывания и скрытых платежей.</p>
+        <div class="contacts">
+          <div class="ci">
+            <div class="ci-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6 6l1.14-1.14a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+            <div>
+              <div class="ci-lbl">Телефон</div>
+              <div class="ci-val"><a href="tel:+70000000000">+7 (___) ___-__-__</a></div>
+            </div>
+          </div>
+          <div class="ci">
+            <div class="ci-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div>
+              <div class="ci-lbl">Адрес</div>
+              <div class="ci-val">Ваш город, ул. Ваша, 1</div>
+            </div>
+          </div>
+          <div class="ci">
+            <div class="ci-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+            <div>
+              <div class="ci-lbl">Режим работы</div>
+              <div class="ci-val">Пн–Пт: 09:00 — 20:00</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cta-form rv-r">
+        <h3>Записаться на консультацию</h3>
+        <p>Оставьте заявку — перезвоним в течение 15 минут</p>
+        <form onsubmit="sendForm(event)">
+          <div class="fg"><input type="text" placeholder="Ваше имя" required></div>
+          <div class="fg"><input type="tel" placeholder="Номер телефона" required></div>
+          <div class="fg">
+            <select>
+              <option value="" disabled selected>Что вас беспокоит?</option>
+              <option>Болит зуб</option>
+              <option>Хочу вылечить кариес</option>
+              <option>Интересует имплантация</option>
+              <option>Протезирование</option>
+              <option>Виниры / отбеливание</option>
+              <option>Профилактический осмотр</option>
+              <option>Другое</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-gold f-submit">Записаться на приём →</button>
+          <div class="f-note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══════════════════════════════ -->
+<footer>
+  <div class="wrap">
+    <div class="ft-grid">
+      <div>
+        <div class="ft-name">Ваша Клиника</div>
+        <p class="ft-desc">Современная стоматология в центре Пензы. Работаем г. основания. Лицензированная клиника с собственной зуботехнической лабораторией.</p>
+        <div class="ft-lic">Лицензия на медицинскую деятельность</div>
+      </div>
+      <div>
+        <h4>Услуги</h4>
+        <ul>
+          <li><a href="#services">Лечение зубов</a></li>
+          <li><a href="#services">Имплантация</a></li>
+          <li><a href="#services">Протезирование</a></li>
+          <li><a href="#services">Виниры</a></li>
+          <li><a href="#services">Отбеливание</a></li>
+          <li><a href="#services">Хирургия</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Клиника</h4>
+        <ul>
+          <li><a href="#about">О нас</a></li>
+          <li><a href="#prices">Цены</a></li>
+          <li><a href="#reviews">Отзывы</a></li>
+          <li><a href="#faq">Вопросы</a></li>
+          <li><a href="https:///politika-konfidencialnosti" target="_blank" rel="noopener">Конфиденциальность</a></li>
+        </ul>
+      </div>
+      <div class="ft-contacts">
+        <h4>Контакты</h4>
+        <p><a href="tel:+70000000000">+7 (___) ___-__-__</a></p>
+        <p>Ваш город, ул. Ваша, 1</p>
+        <p>Пн–Пт: 09:00 — 20:00</p>
+        <div style="margin-top:1.5rem">
+          <a href="tel:+70000000000" class="btn btn-gold" style="font-size:.83rem;padding:.65rem 1.4rem">Позвонить сейчас</a>
+        </div>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <div>© 2015–2026 «Ваша Клиника». Все права защищены.</div>
+      <div><a href="https:///politika-konfidencialnosti" target="_blank" rel="noopener">Политика конфиденциальности</a></div>
+    </div>
+  </div>
+</footer>
+
+<!-- Mobile sticky CTA -->
+<div class="mob-cta">
+  <a href="tel:+70000000000" class="btn btn-outline">📞 Позвонить</a>
+  <a href="#contact" class="btn btn-gold">Записаться</a>
+</div>
+
+<script>
+  /* ─── Nav ─── */
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('stuck', scrollY > 60));
+
+  /* ─── Mobile menu ─── */
+  function openMob() {
+    document.getElementById('mobMenu').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMob() {
+    document.getElementById('mobMenu').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  /* ─── Scroll reveal ─── */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.rv, .rv-l, .rv-r').forEach(el => io.observe(el));
+
+  /* ─── Price tabs ─── */
+  function swTab(btn, id) {
+    document.querySelectorAll('.ptab').forEach(t => t.classList.remove('on'));
+    document.querySelectorAll('.ppanel').forEach(p => p.classList.remove('on'));
+    btn.classList.add('on');
+    document.getElementById(id).classList.add('on');
+  }
+
+  /* ─── FAQ ─── */
+  function togFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const open = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!open) item.classList.add('open');
+  }
+
+  /* ─── Form ─── */
+  function sendForm(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('[type=submit]');
+    const orig = btn.textContent;
+    btn.textContent = '✓ Заявка отправлена!';
+    btn.style.background = '#22c55e';
+    btn.style.borderColor = '#22c55e';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = orig;
+      btn.style.background = '';
+      btn.style.borderColor = '';
+      btn.disabled = false;
+      e.target.reset();
+    }, 3500);
+  }
+
+  /* ─── Smooth scroll ─── */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>
